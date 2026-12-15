@@ -1,0 +1,157 @@
+/* ♥ style.css — colores de la rosa y del cristal.
+   Si quieres otro tono, cambia las variables de :root y listo. */
+:root {
+  --fondo: #060b2e;
+  --fondo-2: #0e1a5c;
+  --cristal: #1b2f9c;
+  --borde: #3b55d9;
+  --brillo: #5d78ff;
+  --rosa: #ff2fb4;
+  --rosa-osc: #e01c95;
+  --rosa-claro: #ff6fd0;
+  --verde: #2f9e44;
+  --hoja: #3fae52;
+  --base: #e0245e;
+  --texto: #fff;
+  --u: min(78vw, 340px);              /* ancho de la cúpula */
+}
+
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 20%, var(--fondo-2) 0%, var(--fondo) 55%, #03051a 100%) fixed;
+  color: var(--texto);
+  font-family: Georgia, "Times New Roman", serif;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ---------- Escena ---------- */
+.escena {
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) 16px 24px;
+}
+.domo-wrap { position: relative; width: var(--u); aspect-ratio: 320 / 400; cursor: pointer; }
+.domo-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.domo { fill: var(--cristal); fill-opacity: .75; stroke: var(--borde); stroke-width: 2; }
+.brillo { fill: var(--brillo); opacity: .85; }
+.base { fill: none; stroke: var(--base); stroke-width: 5; stroke-linecap: round; }
+.tallo { fill: none; stroke: var(--verde); stroke-width: 5; stroke-linecap: round; }
+.hoja { fill: var(--hoja); }
+.petalo-osc { fill: var(--rosa-osc); }
+.petalo-rosa { fill: var(--rosa); }
+.petalo-claro { fill: var(--rosa-claro); }
+
+.flor { animation: brillar 3.2s ease-in-out infinite; }
+@keyframes brillar {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--rosa)) drop-shadow(0 0 16px #ff2fb488); }
+  50%      { filter: drop-shadow(0 0 14px #ff59c8) drop-shadow(0 0 30px #ff2fb4cc); }
+}
+
+/* ---------- Rosa 3D ---------- */
+.lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.domo-wrap.es3d svg, .domo-wrap.es3d .petalos { display: none; }
+
+/* ---------- Pétalos 2D (respaldo, los crea script.js) ---------- */
+.petalos { position: absolute; inset: 0; pointer-events: none; }
+.petalo {
+  position: absolute;
+  width: calc(var(--u) * .07);
+  height: calc(var(--u) * .09);
+  background: radial-gradient(circle at 30% 30%, var(--rosa-claro), var(--rosa) 55%, var(--rosa-osc));
+  border-radius: 60% 40% 60% 40% / 70% 50% 50% 30%;
+  box-shadow: 0 0 8px #ff2fb477;
+  opacity: 1;
+  transition: opacity 1.8s ease;
+}
+.petalo.cae { animation: caer ease-in-out forwards; }
+.petalo.se-va { opacity: 0; }
+@keyframes caer {
+  0%   { transform: translate(0, 0) rotate(0) scale(.4); opacity: 0; }
+  8%   { transform: translate(0, 0) rotate(0) scale(1);  opacity: 1; }
+  50%  { transform: translate(calc(var(--dx) * .35 + var(--sway)), calc(var(--dy) * .45)) rotate(calc(var(--rot) * .5)) scale(1, .9); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1, .6); opacity: 1; }
+}
+
+/* ---------- Mensaje ---------- */
+.mensaje {
+  margin: 22px 0 0; max-width: 20em; text-align: center;
+  font-size: clamp(18px, 4.8vw, 23px); line-height: 1.5; font-weight: 700;
+  text-shadow: 0 0 12px #5d78ff88;
+}
+.firma { margin: 10px 0 0; font-size: 15px; font-style: italic; color: #ffb3e6; }
+
+/* ---------- Código ---------- */
+.codigo-seccion { width: min(92vw, 520px); margin: 0 auto; padding: 24px 0 0; }
+.codigo {
+  margin: 0; padding: 18px 18px 20px;
+  background: #070d3a; border: 1.5px solid var(--borde); border-radius: 14px;
+  font: 14px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #dfe6ff; overflow-x: auto;
+}
+.codigo .linea { display: block; white-space: pre; opacity: 0; }
+.codigo.visible .linea { animation: aparecer .5s ease forwards; animation-delay: calc(var(--i) * .4s); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.c { color: #7a88c9; font-style: italic; }   /* comentarios */
+.s { color: #ff9bdc; }                        /* textos */
+.k { color: #8ea2ff; }                        /* palabras clave */
+.f { color: #7be3a0; }                        /* funciones */
+
+/* ---------- Carrusel ---------- */
+.recuerdos { width: min(88vw, 420px); margin: 0 auto; padding: 64px 0 24px; text-align: center; }
+.recuerdos h2 { margin: 0 0 20px; font-size: 1.5rem; }
+.carrusel {
+  position: relative; overflow: hidden; border-radius: 20px;
+  border: 1.5px solid var(--borde); background: var(--fondo-2);
+  box-shadow: 0 0 28px #ff2fb433; touch-action: pan-y;
+}
+.pista { display: flex; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+.slide { position: relative; min-width: 100%; margin: 0; aspect-ratio: 4 / 5; }
+.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; display: block; background: #03051a; }
+.hueco {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 10px;
+  background: linear-gradient(160deg, #16257f, #2a0f4f); color: #ffb3e6; font-size: 46px;
+}
+.hueco code { font: 13px ui-monospace, Menlo, Consolas, monospace; color: #cfd8ff; }
+.leyenda {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px 16px 16px;
+  background: linear-gradient(transparent, #03051acc); font-style: italic; pointer-events: none;
+}
+/* con video, el texto sube para no tapar los controles */
+.carrusel.con-video .leyenda { top: 0; bottom: auto; padding: 14px 16px 40px; background: linear-gradient(#03051acc, transparent); }
+.flecha {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--brillo);
+  background: #0e1a5ccc; color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.flecha.ant { left: 10px; }
+.flecha.sig { right: 10px; }
+.puntos { display: flex; justify-content: center; margin-top: 8px; }
+.puntos button {
+  width: 24px; height: 24px; padding: 8px; border: 0; cursor: pointer;
+  background: var(--borde); background-clip: content-box; border-radius: 50%;
+}
+.puntos button[aria-current="true"] { background-color: var(--rosa); box-shadow: 0 0 8px var(--rosa); }
+
+/* ---------- Pie ---------- */
+.pie {
+  width: min(92vw, 520px); margin: 0 auto; padding: 36px 0 48px; text-align: center;
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #dfe6ff;
+}
+
+/* ---------- Botón de música ---------- */
+#musica {
+  position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--brillo);
+  background: #0e1a5ccc; color: #fff; font-size: 20px; cursor: pointer;
+}
+#musica.sonando { border-color: var(--rosa); box-shadow: 0 0 14px #ff2fb4aa; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flor { animation: none; }
+  .codigo .linea { opacity: 1; animation: none !important; }
+  .pista { transition: none; }
+}

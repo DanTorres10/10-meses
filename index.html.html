@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  ♥ parati.html — escrito por un programador que perdió la batalla contra el corazón.
+  Los textos, las fotos y la música se cambian en script.js (bloque CONFIG).
+  Aquí solo está la estructura: no hace falta tocar nada.
+-->
+
+<button id="musica" type="button" aria-label="Reproducir o pausar música">♪</button>
+<audio id="audio" preload="auto"></audio>
+
+<main>
+  <!-- Escena: la rosa bajo la cúpula -->
+  <section class="escena">
+    <div class="domo-wrap" id="domo">
+      <!-- Rosa en 3D (si el celular no la soporta, se usa el dibujo 2D de abajo) -->
+      <canvas id="lienzo" class="lienzo" aria-label="Rosa en 3D bajo una cúpula de cristal; arrastra para girarla"></canvas>
+      <svg viewBox="0 0 320 400" role="img" aria-label="Una rosa bajo una cúpula de cristal">
+        <circle cx="160" cy="14" r="10" fill="none" stroke="#3b55d9" stroke-width="3"/>
+        <path class="domo" d="M50 372 V190 C50 100 100 30 160 24 C220 30 270 100 270 190 V372 Z"/>
+        <rect class="brillo" x="236" y="90" width="9" height="130" rx="4"/>
+        <circle class="brillo" cx="240" cy="240" r="5"/>
+
+        <path class="tallo" d="M160 170 C160 230 158 290 160 372"/>
+        <path class="hoja" d="M160 250 C130 255 108 240 100 218 C130 214 152 226 160 250Z"/>
+        <path class="hoja" d="M160 232 C186 232 204 216 208 194 C182 192 164 208 160 232Z"/>
+
+        <g class="flor">
+          <path class="petalo-osc" d="M115 128 C108 96 134 76 160 84 C186 76 214 96 206 128 C198 160 126 160 115 128Z"/>
+          <path class="petalo-rosa" d="M122 124 C122 98 144 90 160 98 C176 90 198 98 198 124 C192 150 132 150 122 124Z"/>
+          <path class="petalo-claro" d="M138 112 C138 98 152 94 160 100 C170 94 184 100 182 114 C176 128 144 128 138 112Z"/>
+        </g>
+
+        <line class="base" x1="50" y1="374" x2="270" y2="374"/>
+      </svg>
+      <!-- Aquí caen (y se quedan) los pétalos -->
+      <div class="petalos" id="petalos" aria-hidden="true"></div>
+    </div>
+
+    <p class="mensaje" id="mensaje"></p>
+    <p class="firma" id="firma"></p>
+  </section>
+
+  <!-- Código de amor -->
+  <section class="codigo-seccion">
+    <pre class="codigo" id="codigo" aria-label="Código escrito con cariño"></pre>
+  </section>
+
+  <!-- Carrusel de fotos -->
+  <section class="recuerdos">
+    <h2 id="tituloRecuerdos"></h2>
+    <div class="carrusel" id="carrusel">
+      <div class="pista" id="pista"></div>
+      <p class="leyenda" id="leyenda"></p>
+      <button class="flecha ant" id="ant" type="button" aria-label="Foto anterior">‹</button>
+      <button class="flecha sig" id="sig" type="button" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <footer class="pie" id="pie"></footer>
+</main>
+
+<script src="three.min.js"></script>
+<script src="rosa3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
